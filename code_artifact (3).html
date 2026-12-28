@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلقات الملك فهد - نظام الإشراف التربوي (المرحلة الابتدائية)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#f4f7ee',
+                            100: '#e5ecd8',
+                            600: '#557022',
+                            700: '#4a621d',
+                            800: '#3d5117',
+                            900: '#2e3e11',
+                        },
+                        gold: {
+                            400: '#eab308',
+                            500: '#d97706',
+                            600: '#b45309',
+                        },
+                        khairkum: {
+                            olive: '#5b7223',
+                            green: '#8fa940',
+                            gold: '#c7aa0a',
+                            orange: '#ea7125',
+                            brown: '#62311b',
+                            gray: '#77787b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-active {
+            background-color: #4a621d;
+            color: #ffffff;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-4 z-50 flex flex-col gap-2"></div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white text-slate-800 shadow-sm border-b-4 border-khairkum-olive sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Title -->
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <img src="الشعار الرسمي.jpg" alt="شعار جامع الملك فهد" class="h-12 w-auto object-contain rounded" onerror="this.style.display='none'">
+                        <div class="h-10 w-px bg-slate-200 hidden sm:block"></div>
+                        <img src="شعار خيركم بالمسمى الجديد.png" alt="شعار خيركم" class="h-11 w-auto object-contain hidden sm:block" onerror="this.style.display='none'">
+                    </div>
+                    <div class="border-r border-slate-200 pr-3 hidden md:block">
+                        <h1 class="font-extrabold text-lg leading-tight text-khairkum-olive">حلقات جامع الملك فهد</h1>
+                        <p class="text-xs text-slate-500 font-medium">منصة الإشراف التربوي - المرحلة الابتدائية</p>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-khairkum-olive hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Period Selector (Desktop) -->
+                <div class="hidden md:flex items-center gap-3">
+                    <div id="sync-status" class="flex items-center gap-1.5 text-xs bg-slate-50 px-2.5 py-1.5 rounded-full border border-slate-200 text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span>جاري الاتصال بالسحابة...</span>
+                    </div>
+                    <label for="global-period" class="text-sm text-slate-500 font-medium">الفترة الحالية:</label>
+                    <select id="global-period" class="bg-slate-50 text-slate-800 text-sm rounded-lg px-3 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-khairkum-olive">
+                        <option value="الفصل الأول 1448هـ">الفصل الأول 1448هـ</option>
+                        <option value="الفصل الثاني 1448هـ">الفصل الثاني 1448هـ</option>
+                        <option value="الفترة الأولى (محرم - صفر)">الفترة الأولى (محرم - صفر)</option>
+                        <option value="الفترة الثانية (ربيع أول - ربيع ثاني)">الفترة الثانية (ربيع أول - ربيع ثاني)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6">
+        
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-64 shrink-0 gap-2">
+            <nav class="bg-white rounded-2xl p-3 card-shadow border border-slate-100 flex flex-col gap-1 sticky top-24">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn tab-active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-right">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>لوحة القيادة والمقارنة</span>
+                </button>
+                <button onclick="switchTab('teachers')" id="nav-teachers" class="nav-btn text-slate-600 hover:bg-slate-50 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-right">
+                    <i class="fa-solid fa-chalkboard-user w-5 text-center"></i>
+                    <span>المعلمون (الجدد والقدامى)</span>
+                </button>
+                <button onclick="switchTab('visits')" id="nav-visits" class="nav-btn text-slate-600 hover:bg-slate-50 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-right">
+                    <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
+                    <span>الزيارات الصفية والتقييم</span>
+                </button>
+                <button onclick="switchTab('actions')" id="nav-actions" class="nav-btn text-slate-600 hover:bg-slate-50 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-right">
+                    <i class="fa-solid fa-list-check w-5 text-center"></i>
+                    <span>الملاحظات والإجراءات</span>
+                </button>
+                <div class="my-2 border-t border-slate-100"></div>
+                <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn text-slate-600 hover:bg-slate-50 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-right">
+                    <i class="fa-solid fa-sliders w-5 text-center"></i>
+                    <span>إعدادات المعايير والمؤشرات</span>
+                </button>
+                <button onclick="exportData()" class="mt-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                    <i class="fa-solid fa-download"></i>
+                    <span>تصدير التقرير (JSON)</span>
+                </button>
+                <label class="mt-1 bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer border border-slate-200">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>استيراد بيانات</span>
+                    <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)">
+                </label>
+            </nav>
+        </aside>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+            <div class="fixed inset-0 bg-slate-900/50" onclick="toggleMobileMenu()"></div>
+            <div class="fixed inset-y-0 right-0 w-64 bg-white shadow-xl p-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+                    <span class="font-bold text-emerald-900">القائمة الرئيسية</span>
+                    <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <button onclick="switchTab('dashboard'); toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+                    <i class="fa-solid fa-chart-pie w-5 text-center text-emerald-700"></i> لوحة القيادة والمقارنة
+                </button>
+                <button onclick="switchTab('teachers'); toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+                    <i class="fa-solid fa-chalkboard-user w-5 text-center text-emerald-700"></i> المعلمون
+                </button>
+                <button onclick="switchTab('visits'); toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+                    <i class="fa-solid fa-clipboard-check w-5 text-center text-emerald-700"></i> الزيارات الصفية
+                </button>
+                <button onclick="switchTab('actions'); toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+                    <i class="fa-solid fa-list-check w-5 text-center text-emerald-700"></i> الملاحظات والإجراءات
+                </button>
+                <button onclick="switchTab('settings'); toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+                    <i class="fa-solid fa-sliders w-5 text-center text-emerald-700"></i> إعدادات المعايير
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 w-full min-w-0">
+
+            <!-- 1. DASHBOARD VIEW -->
+            <section id="view-dashboard" class="view-section space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">لوحة القيادة الإشرافية</h2>
+                        <p class="text-sm text-slate-500">ملخص الأداء العام، مقارنة الفترات، وحالة الدعم للمرحلة الابتدائية</p>
+                    </div>
+                    <button onclick="openVisitModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-plus"></i> تسجيل زيارة جديدة
+                    </button>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-slate-500 font-medium">إجمالي المعلمين</p>
+                                <h3 id="kpi-total-teachers" class="text-3xl font-bold text-slate-800 mt-1">0</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <i class="fa-solid fa-users text-lg"></i>
+                            </div>
+                        </div>
+                        <p id="kpi-teachers-breakdown" class="text-xs text-slate-500 mt-3">جدد: 0 | قدامى: 0</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-slate-500 font-medium">الزيارات المنفذة</p>
+                                <h3 id="kpi-total-visits" class="text-3xl font-bold text-emerald-700 mt-1">0</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i class="fa-solid fa-clipboard-check text-lg"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-emerald-600 mt-3 font-medium">في الفترة المحددة</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-slate-500 font-medium">متوسط الأداء العام</p>
+                                <h3 id="kpi-avg-score" class="text-3xl font-bold text-slate-800 mt-1">0%</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-star text-lg"></i>
+                            </div>
+                        </div>
+                        <p id="kpi-score-trend" class="text-xs text-slate-500 mt-3">بناءً على جميع المعايير</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-slate-500 font-medium">إجراءات تحتاج متابعة</p>
+                                <h3 id="kpi-pending-actions" class="text-3xl font-bold text-rose-600 mt-1">0</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-rose-600 mt-3 font-medium">ملاحظات قيد التنفيذ</p>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Period Comparison Chart -->
+                    <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-emerald-700"></i>
+                            مقارنة الأداء بين الفترات
+                        </h3>
+                        <div class="relative h-64 w-full">
+                            <canvas id="periodComparisonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Criteria Performance Chart -->
+                    <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-bar text-emerald-700"></i>
+                            متوسط الأداء حسب المعايير
+                        </h3>
+                        <div class="relative h-64 w-full">
+                            <canvas id="criteriaChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Priority Support List -->
+                <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-hand-holding-heart text-amber-500"></i>
+                            معلمون وحلقات تحتاج إلى دعم ومتابعة
+                        </h3>
+                        <button onclick="switchTab('actions')" class="text-xs text-emerald-700 hover:underline font-medium">عرض الكل</button>
+                    </div>
+                    <div id="dashboard-support-list" class="divide-y divide-slate-100">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TEACHERS VIEW -->
+            <section id="view-teachers" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">سجل المعلمين</h2>
+                        <p class="text-sm text-slate-500">متابعة المعلمين الجدد والقدامى وحلقاتهم الدراسية</p>
+                    </div>
+                    <button onclick="openTeacherModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-user-plus"></i> إضافة معلم
+                    </button>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="bg-white p-4 rounded-2xl card-shadow border border-slate-100 flex flex-wrap gap-3 items-center justify-between">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterTeachers('all')" class="t-filter-btn bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-lg text-sm font-medium">الكل</button>
+                        <button onclick="filterTeachers('جديد')" class="t-filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-sm font-medium">المعلمون الجدد</button>
+                        <button onclick="filterTeachers('قديم')" class="t-filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-sm font-medium">المعلمون القدامى</button>
+                    </div>
+                    <input type="text" id="teacher-search" onkeyup="renderTeachers()" placeholder="بحث باسم المعلم أو الحلقة..." class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+
+                <!-- Teachers Table -->
+                <div class="bg-white rounded-2xl card-shadow border border-slate-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-sm">
+                            <thead class="bg-slate-50 text-slate-600 border-b border-slate-100">
+                                <tr>
+                                    <th class="px-6 py-4 font-bold">اسم المعلم</th>
+                                    <th class="px-6 py-4 font-bold">الحلقة / الصف</th>
+                                    <th class="px-6 py-4 font-bold">التصنيف</th>
+                                    <th class="px-6 py-4 font-bold">عدد الزيارات</th>
+                                    <th class="px-6 py-4 font-bold">متوسط التقييم</th>
+                                    <th class="px-6 py-4 font-bold text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachers-table-body" class="divide-y divide-slate-100">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. VISITS VIEW -->
+            <section id="view-visits" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">الزيارات الصفية والتقييم</h2>
+                        <p class="text-sm text-slate-500">سجل الزيارات الميدانية والتقييمات وفق المعايير المعتمدة</p>
+                    </div>
+                    <button onclick="openVisitModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-plus"></i> تسجيل زيارة جديدة
+                    </button>
+                </div>
+
+                <!-- Visits Cards List -->
+                <div id="visits-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- 4. ACTIONS & NOTES VIEW -->
+            <section id="view-actions" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">الملاحظات والإجراءات التصحيحية</h2>
+                        <p class="text-sm text-slate-500">متابعة ما تم إنجازه وما يحتاج إلى دعم وتطوير</p>
+                    </div>
+                    <button onclick="openActionModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-plus"></i> إضافة ملاحظة / إجراء
+                    </button>
+                </div>
+
+                <!-- Actions Filter -->
+                <div class="flex gap-2">
+                    <button onclick="filterActions('all')" class="a-filter-btn bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-lg text-sm font-medium">الكل</button>
+                    <button onclick="filterActions('قيد التنفيذ')" class="a-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg text-sm font-medium">قيد التنفيذ</button>
+                    <button onclick="filterActions('مكتمل')" class="a-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg text-sm font-medium">مكتمل</button>
+                </div>
+
+                <div id="actions-list" class="space-y-3">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- 5. SETTINGS / CRITERIA VIEW -->
+            <section id="view-settings" class="view-section hidden space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">إعدادات المعايير والمؤشرات</h2>
+                    <p class="text-sm text-slate-500">تخصيص بنود التقييم للزيارات الصفية بما يناسب بيئة المجمع القرآني</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h3 class="font-bold text-slate-800">معايير التقييم الحالية</h3>
+                        <form id="add-criterion-form" class="flex gap-2 w-full sm:w-auto">
+                            <input type="text" id="new-criterion-name" required placeholder="اسم المعيار الجديد..." class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm flex-1 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap">
+                                إضافة معيار
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="criteria-settings-list" class="divide-y divide-slate-100">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div>
+                        <h4 class="font-bold text-rose-800">إعادة ضبط البيانات التجريبية</h4>
+                        <p class="text-xs text-rose-600 mt-1">سيتم مسح التعديلات الحالية واستعادة البيانات الافتراضية للمنصة.</p>
+                    </div>
+                    <button onclick="resetData()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-sm font-medium">
+                        إعادة ضبط المصنع
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: Add Teacher -->
+    <div id="modal-teacher" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg text-slate-800">إضافة معلم جديد</h3>
+                <button onclick="closeModal('modal-teacher')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="form-teacher" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">اسم المعلم</label>
+                    <input type="text" id="t-name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">اسم الحلقة / الصف</label>
+                    <input type="text" id="t-circle" required placeholder="مثال: حلقة أبي بكر الصديق - رابع ابتدائي" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">التصنيف (الخبرة)</label>
+                    <select id="t-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <option value="جديد">معلم جديد</option>
+                        <option value="قديم">معلم قديم / خبير</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-teacher')" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm bg-emerald-700 text-white hover:bg-emerald-800 font-medium">حفظ المعلم</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Visit -->
+    <div id="modal-visit" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg text-slate-800">تسجيل زيارة صفية</h3>
+                <button onclick="closeModal('modal-visit')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="form-visit" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">المعلم</label>
+                        <select id="v-teacher" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">تاريخ الزيارة</label>
+                        <input type="date" id="v-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">الفترة الإشرافية</label>
+                    <select id="v-period" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <option value="الفترة الأولى (محرم - صفر)">الفترة الأولى (محرم - صفر)</option>
+                        <option value="الفترة الثانية (ربيع أول - ربيع ثاني)">الفترة الثانية (ربيع أول - ربيع ثاني)</option>
+                        <option value="الفصل الأول 1448هـ">الفصل الأول 1448هـ</option>
+                        <option value="الفصل الثاني 1448هـ">الفصل الثاني 1448هـ</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Criteria Ratings -->
+                <div class="border-t border-slate-100 pt-4">
+                    <h4 class="text-sm font-bold text-emerald-900 mb-3">تقييم المعايير (من 1 إلى 5)</h4>
+                    <div id="v-criteria-inputs" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ملاحظات عامة وتوصيات</label>
+                    <textarea id="v-notes" rows="2" placeholder="أهم الإيجابيات أو الجوانب التي تحتاج دعم..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-visit')" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm bg-emerald-700 text-white hover:bg-emerald-800 font-medium">حفظ التقييم</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Action / Note -->
+    <div id="modal-action" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg text-slate-800">إضافة ملاحظة / إجراء تصحيحي</h3>
+                <button onclick="closeModal('modal-action')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="form-action" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">المعلم المعني</label>
+                    <select id="a-teacher" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">وصف الملاحظة أو الإجراء المطلوب</label>
+                    <textarea id="a-desc" required rows="3" placeholder="مثال: تفعيل خطة المراجعة اليومية للطلاب المتأخرين..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">الأولوية</label>
+                    <select id="a-priority" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <option value="عالية">عالية (يحتاج دعم عاجل)</option>
+                        <option value="متوسطة" selected>متوسطة</option>
+                        <option value="منخفضة">منخفضة (تحسينية)</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-action')" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm bg-emerald-700 text-white hover:bg-emerald-800 font-medium">حفظ الإجراء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Teacher Edit -->
+    <div id="modal-edit-teacher" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg text-slate-800">تعديل بيانات المعلم</h3>
+                <button onclick="closeModal('modal-edit-teacher')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="form-edit-teacher" class="space-y-4">
+                <input type="hidden" id="et-id">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">اسم المعلم</label>
+                    <input type="text" id="et-name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">اسم الحلقة / الصف</label>
+                    <input type="text" id="et-circle" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">التصنيف (الخبرة)</label>
+                    <select id="et-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <option value="جديد">معلم جديد</option>
+                        <option value="قديم">معلم قديم / خبير</option>
+                    </select>
+                </div>
+                <div class="flex justify-between items-center pt-2">
+                    <button type="button" onclick="deleteTeacherFromModal()" class="px-3 py-2 rounded-xl text-sm text-rose-600 hover:bg-rose-50 font-medium">
+                        <i class="fa-solid fa-trash ml-1"></i> حذف
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeModal('modal-edit-teacher')" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-slate-100">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm bg-emerald-700 text-white hover:bg-emerald-800 font-medium">حفظ التعديلات</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Teacher Report (Printable) -->
+    <div id="modal-teacher-report" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-emerald-900"><i class="fa-solid fa-file-lines ml-2"></i>تقرير أداء المعلم</h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium">
+                        <i class="fa-solid fa-print ml-1"></i> طباعة
+                    </button>
+                    <button onclick="closeModal('modal-teacher-report')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+            </div>
+            <div id="teacher-report-content" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Custom Confirm Dialog -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="font-bold text-slate-800 text-lg mb-2">تأكيد الإجراء</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 mb-6">هل أنت متأكد من المتابعة؟</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 font-medium">إلغاء</button>
+                <button id="confirm-ok-btn" class="px-5 py-2 rounded-xl text-sm bg-rose-600 text-white hover:bg-rose-700 font-medium">نعم، متأكد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Default Initial Data ---
+        const DEFAULT_DATA = {
+            criteria: [
+                { id: 'c1', name: 'الانضباط وإدارة الحلقة' },
+                { id: 'c2', name: 'الحضور والمواظبة' },
+                { id: 'c3', name: 'تنفيذ الخطة الدراسية' },
+                { id: 'c4', name: 'مستوى الطلاب (الحفظ والتلاوة)' },
+                { id: 'c5', name: 'مهارات التجويد والتلقين' }
+            ],
+            teachers: [
+                { id: 't1', name: 'إسماعيل أبو الفياض أبو الخير', circle: 'المرحلة الابتدائية', type: 'قديم' },
+                { id: 't2', name: 'خالد ناصر عبدالله باسرده', circle: 'المرحلة الابتدائية', type: 'قديم' },
+                { id: 't3', name: 'حسن هارون عبدالله آدم', circle: 'المرحلة الابتدائية', type: 'جديد' },
+                { id: 't4', name: 'عدنان عثمان محمد', circle: 'المرحلة الابتدائية', type: 'قديم' },
+                { id: 't5', name: 'محمد عبدالله أحمد عبادي', circle: 'المرحلة الابتدائية', type: 'جديد' },
+                { id: 't6', name: 'عبدالله علي علي هلال', circle: 'المرحلة الابتدائية', type: 'قديم' },
+                { id: 't7', name: 'أحمد نصر عبدالعليم', circle: 'المرحلة الابتدائية', type: 'جديد' },
+                { id: 't8', name: 'أحمد شاكر علي عبدالهادي', circle: 'المرحلة الابتدائية', type: 'قديم' },
+                { id: 't9', name: 'يوسف ياسر محمد عبدالرحمن', circle: 'المرحلة الابتدائية', type: 'جديد' },
+                { id: 't10', name: 'يوسف عيسى محمد عيسى', circle: 'المرحلة الابتدائية', type: 'قديم' },
+                { id: 't11', name: 'احمد علي الحسون', circle: 'المرحلة الابتدائية', type: 'قديم' }
+            ],
+            visits: [
+                {
+                    id: 'v1', teacherId: 't1', date: '2026-09-15', period: 'الفترة الأولى (محرم - صفر)',
+                    scores: { c1: 5, c2: 5, c3: 4, c4: 5, c5: 5 },
+                    notes: 'أداء متميز وتفاعل رائع مع الطلاب الصغار.'
+                },
+                {
+                    id: 'v2', teacherId: 't2', date: '2026-09-18', period: 'الفترة الأولى (محرم - صفر)',
+                    scores: { c1: 3, c2: 4, c3: 3, c4: 3, c5: 4 },
+                    notes: 'يحتاج إلى دعم في مهارات ضبط الصف وتحفيز الطلاب.'
+                },
+                {
+                    id: 'v3', teacherId: 't3', date: '2026-10-10', period: 'الفترة الثانية (ربيع أول - ربيع ثاني)',
+                    scores: { c1: 4, c2: 5, c3: 5, c4: 4, c5: 5 },
+                    notes: 'التزام ممتاز بالخطة الفصلية ومستوى الحفظ متقدم.'
+                },
+                {
+                    id: 'v4', teacherId: 't2', date: '2026-10-20', period: 'الفترة الثانية (ربيع أول - ربيع ثاني)',
+                    scores: { c1: 4, c2: 5, c3: 4, c4: 4, c5: 4 },
+                    notes: 'تحسن ملحوظ جداً في إدارة الحلقة بعد الجلسة الإشرافية.'
+                },
+                {
+                    id: 'v5', teacherId: 't4', date: '2026-10-22', period: 'الفترة الثانية (ربيع أول - ربيع ثاني)',
+                    scores: { c1: 3, c2: 4, c3: 3, c4: 3, c5: 3 },
+                    notes: 'معلم جديد مجتهد، يحتاج إلى ورشة عمل في التلقين الفردي.'
+                }
+            ],
+            actions: [
+                {
+                    id: 'a1', teacherId: 't2', desc: 'تطبيق استراتيجية التعزيز الإيجابي لضبط الطلاب في الصف الثالث.',
+                    priority: 'عالية', status: 'مكتمل', date: '2026-09-19'
+                },
+                {
+                    id: 'a2', teacherId: 't4', desc: 'ترتيب زيارة تبادلية مع الأستاذ عبدالله السالم للاستفادة من خبرته في التلقين.',
+                    priority: 'عالية', status: 'قيد التنفيذ', date: '2026-10-23'
+                },
+                {
+                    id: 'a3', teacherId: 't3', desc: 'متابعة خطة المراجعة التراكمية للطلاب المتأخرين عن المنهج.',
+                    priority: 'متوسطة', status: 'قيد التنفيذ', date: '2026-10-12'
+                }
+            ]
+        };
+
+        // --- App State ---
+        let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let currentTeacherFilter = 'all';
+        let currentActionFilter = 'all';
+        let periodChartInstance = null;
+        let criteriaChartInstance = null;
+        let cloudSaveFn = null;
+
+        function saveData() {
+            if (cloudSaveFn) {
+                cloudSaveFn(appData);
+            }
+        }
+
+        function resetData() {
+            showConfirmModal(
+                'إعادة ضبط المصنع',
+                'هل أنت متأكد من إعادة ضبط جميع البيانات إلى الوضع الافتراضي؟',
+                () => {
+                    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                    saveData();
+                    renderAll();
+                    showToast('تمت استعادة البيانات الافتراضية بنجاح', 'success');
+                }
+            );
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const newBtn = okBtn.cloneNode(true);
+            okBtn.parentNode.replaceChild(newBtn, okBtn);
+            newBtn.addEventListener('click', () => {
+                closeModal('modal-confirm');
+                onConfirm();
+            });
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        // --- UI Helpers ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-emerald-800' : 'bg-rose-600';
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-opacity duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-drawer').classList.toggle('hidden');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+            }
+            if (tabId === 'dashboard') {
+                renderCharts();
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openTeacherModal() {
+            document.getElementById('form-teacher').reset();
+            document.getElementById('modal-teacher').classList.remove('hidden');
+        }
+
+        function openVisitModal(preselectedTeacherId = '') {
+            const select = document.getElementById('v-teacher');
+            select.innerHTML = appData.teachers.map(t => `<option value="${t.id}" ${t.id === preselectedTeacherId ? 'selected' : ''}>${t.name}</option>`).join('');
+            document.getElementById('v-date').value = new Date().toISOString().split('T')[0];
+
+            // Build Dynamic Criteria Inputs
+            const container = document.getElementById('v-criteria-inputs');
+            container.innerHTML = appData.criteria.map(c => `
+                <div class="flex items-center justify-between gap-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <label class="text-sm font-medium text-slate-700 flex-1">${c.name}</label>
+                    <select data-criterion="${c.id}" class="v-score-select bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm font-bold text-emerald-800 focus:outline-none">
+                        <option value="5">5 (ممتاز)</option>
+                        <option value="4" selected>4 (جيد جداً)</option>
+                        <option value="3">3 (جيد)</option>
+                        <option value="2">2 (مقبول)</option>
+                        <option value="1">1 (يحتاج دعم)</option>
+                    </select>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-visit').classList.remove('hidden');
+        }
+
+        function openActionModal() {
+            const select = document.getElementById('a-teacher');
+            select.innerHTML = appData.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+            document.getElementById('form-action').reset();
+            document.getElementById('modal-action').classList.remove('hidden');
+        }
+
+        // --- Calculations ---
+        function calculateVisitAvg(visit) {
+            const vals = Object.values(visit.scores);
+            if (!vals.length) return 0;
+            const sum = vals.reduce((a, b) => a + Number(b), 0);
+            return (sum / (vals.length * 5)) * 100;
+        }
+
+        function getTeacherStats(teacherId) {
+            const tVisits = appData.visits.filter(v => v.teacherId === teacherId);
+            if (!tVisits.length) return { count: 0, avg: 0 };
+            const totalPct = tVisits.reduce((acc, v) => acc + calculateVisitAvg(v), 0);
+            return { count: tVisits.length, avg: Math.round(totalPct / tVisits.length) };
+        }
+
+        // --- Rendering Functions ---
+        function renderAll() {
+            renderDashboard();
+            renderTeachers();
+            renderVisits();
+            renderActions();
+            renderCriteriaSettings();
+        }
+
+        function renderDashboard() {
+            const newCount = appData.teachers.filter(t => t.type === 'جديد').length;
+            const oldCount = appData.teachers.filter(t => t.type === 'قديم').length;
+            document.getElementById('kpi-total-teachers').textContent = appData.teachers.length;
+            document.getElementById('kpi-teachers-breakdown').textContent = `جدد: ${newCount} | قدامى: ${oldCount}`;
+            document.getElementById('kpi-total-visits').textContent = appData.visits.length;
+
+            if (appData.visits.length) {
+                const overallAvg = Math.round(appData.visits.reduce((acc, v) => acc + calculateVisitAvg(v), 0) / appData.visits.length);
+                document.getElementById('kpi-avg-score').textContent = overallAvg + '%';
+            } else {
+                document.getElementById('kpi-avg-score').textContent = '0%';
+            }
+
+            const pendingActions = appData.actions.filter(a => a.status === 'قيد التنفيذ');
+            document.getElementById('kpi-pending-actions').textContent = pendingActions.length;
+
+            // Support list
+            const supportList = document.getElementById('dashboard-support-list');
+            if (!pendingActions.length) {
+                supportList.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">لا توجد إجراءات معلقة حالياً. الجميع على ما يرام!</p>`;
+            } else {
+                supportList.innerHTML = pendingActions.slice(0, 4).map(a => {
+                    const teacher = appData.teachers.find(t => t.id === a.teacherId);
+                    const badgeColor = a.priority === 'عالية' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700';
+                    return `
+                        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-slate-800">${teacher ? teacher.name : 'معلم غير معروف'}</span>
+                                    <span class="text-xs px-2 py-0.5 rounded-full ${badgeColor} font-medium">أولوية ${a.priority}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">${a.desc}</p>
+                            </div>
+                            <button onclick="toggleActionStatus('${a.id}')" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg font-medium self-start sm:self-center">
+                                تم الإنجاز <i class="fa-solid fa-check mr-1"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            renderCharts();
+        }
+
+        function renderCharts() {
+            // 1. Period Comparison Chart
+            const periods = [...new Set(appData.visits.map(v => v.period))];
+            const periodAverages = periods.map(p => {
+                const pVisits = appData.visits.filter(v => v.period === p);
+                return Math.round(pVisits.reduce((acc, v) => acc + calculateVisitAvg(v), 0) / pVisits.length);
+            });
+
+            const ctx1 = document.getElementById('periodComparisonChart').getContext('2d');
+            if (periodChartInstance) periodChartInstance.destroy();
+            periodChartInstance = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: periods.length ? periods : ['لا توجد بيانات'],
+                    datasets: [{
+                        label: 'متوسط الأداء (%)',
+                        data: periodAverages.length ? periodAverages : [0],
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#065f46',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, max: 100 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // 2. Criteria Chart
+            const critLabels = appData.criteria.map(c => c.name);
+            const critAverages = appData.criteria.map(c => {
+                let sum = 0, count = 0;
+                appData.visits.forEach(v => {
+                    if (v.scores[c.id] !== undefined) {
+                        sum += Number(v.scores[c.id]);
+                        count++;
+                    }
+                });
+                return count ? Math.round((sum / (count * 5)) * 100) : 0;
+            });
+
+            const ctx2 = document.getElementById('criteriaChart').getContext('2d');
+            if (criteriaChartInstance) criteriaChartInstance.destroy();
+            criteriaChartInstance = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: critLabels,
+                    datasets: [{
+                        label: 'نسبة التحقق (%)',
+                        data: critAverages,
+                        backgroundColor: '#047857',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, max: 100 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function filterTeachers(type) {
+            currentTeacherFilter = type;
+            document.querySelectorAll('.t-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-100', 'text-emerald-800');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            event.target.classList.add('bg-emerald-100', 'text-emerald-800');
+            event.target.classList.remove('bg-slate-100', 'text-slate-600');
+            renderTeachers();
+        }
+
+        function renderTeachers() {
+            const search = document.getElementById('teacher-search').value.toLowerCase();
+            const tbody = document.getElementById('teachers-table-body');
+            const filtered = appData.teachers.filter(t => {
+                const matchType = currentTeacherFilter === 'all' || t.type === currentTeacherFilter;
+                const matchSearch = t.name.toLowerCase().includes(search) || t.circle.toLowerCase().includes(search);
+                return matchType && matchSearch;
+            });
+
+            tbody.innerHTML = filtered.map(t => {
+                const stats = getTeacherStats(t.id);
+                const typeBadge = t.type === 'جديد'
+                    ? '<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">معلم جديد</span>'
+                    : '<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">معلم قديم</span>';
+                
+                let scoreColor = 'text-slate-500';
+                if (stats.count > 0) {
+                    scoreColor = stats.avg >= 85 ? 'text-emerald-700 font-bold' : (stats.avg >= 70 ? 'text-amber-600 font-bold' : 'text-rose-600 font-bold');
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4 font-bold text-slate-800">${t.name}</td>
+                        <td class="px-6 py-4 text-slate-600">${t.circle}</td>
+                        <td class="px-6 py-4">${typeBadge}</td>
+                        <td class="px-6 py-4 text-slate-600">${stats.count} زيارات</td>
+                        <td class="px-6 py-4 ${scoreColor}">${stats.count ? stats.avg + '%' : 'لم يُقيّم'}</td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="openVisitModal('${t.id}')" class="text-xs bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg font-medium" title="تسجيل زيارة">
+                                    تقييم
+                                </button>
+                                <button onclick="openTeacherReport('${t.id}')" class="text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg font-medium" title="تقرير المعلم">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                </button>
+                                <button onclick="openEditTeacherModal('${t.id}')" class="text-xs bg-slate-100 text-slate-600 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg font-medium" title="تعديل البيانات">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openEditTeacherModal(id) {
+            const t = appData.teachers.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('et-id').value = t.id;
+            document.getElementById('et-name').value = t.name;
+            document.getElementById('et-circle').value = t.circle;
+            document.getElementById('et-type').value = t.type;
+            document.getElementById('modal-edit-teacher').classList.remove('hidden');
+        }
+
+        document.getElementById('form-edit-teacher').addEventListener('submit', e => {
+            e.preventDefault();
+            const id = document.getElementById('et-id').value;
+            const t = appData.teachers.find(x => x.id === id);
+            if (t) {
+                t.name = document.getElementById('et-name').value.trim();
+                t.circle = document.getElementById('et-circle').value.trim();
+                t.type = document.getElementById('et-type').value;
+                saveData();
+                closeModal('modal-edit-teacher');
+                renderAll();
+                showToast('تم تحديث بيانات المعلم بنجاح');
+            }
+        });
+
+        function deleteTeacherFromModal() {
+            const id = document.getElementById('et-id').value;
+            closeModal('modal-edit-teacher');
+            showConfirmModal(
+                'حذف المعلم',
+                'هل أنت متأكد من حذف هذا المعلم؟ ستبقى زياراته السابقة مسجلة في الأرشيف.',
+                () => {
+                    appData.teachers = appData.teachers.filter(t => t.id !== id);
+                    saveData();
+                    renderAll();
+                    showToast('تم حذف المعلم', 'error');
+                }
+            );
+        }
+
+        function openTeacherReport(id) {
+            const t = appData.teachers.find(x => x.id === id);
+            if (!t) return;
+            const stats = getTeacherStats(t.id);
+            const tVisits = appData.visits.filter(v => v.teacherId === t.id).reverse();
+            const tActions = appData.actions.filter(a => a.teacherId === t.id).reverse();
+
+            const content = document.getElementById('teacher-report-content');
+            content.innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-2">
+                    <img src="الشعار الرسمي.jpg" alt="جامع الملك فهد" class="h-12 w-auto object-contain" onerror="this.style.display='none'">
+                    <div class="text-center">
+                        <p class="font-bold text-khairkum-olive text-sm">جمعية خيركم لتعليم القرآن الكريم وتحفيظه</p>
+                        <p class="text-xs text-slate-500">حلقات جامع الملك فهد - المرحلة الابتدائية</p>
+                    </div>
+                    <img src="شعار خيركم بالمسمى الجديد.png" alt="خيركم" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <h4 class="font-bold text-lg text-emerald-900">${t.name}</h4>
+                        <p class="text-sm text-emerald-700">${t.circle} | تصنيف: ${t.type}</p>
+                    </div>
+                    <div class="text-center bg-white px-4 py-2 rounded-xl border border-emerald-200">
+                        <p class="text-xs text-slate-500">متوسط الأداء العام</p>
+                        <p class="text-2xl font-bold text-emerald-700">${stats.count ? stats.avg + '%' : '—'}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-slate-800 text-sm mb-2">سجل الزيارات الصفية (${tVisits.length})</h5>
+                    ${tVisits.length ? `
+                        <div class="space-y-2">
+                            ${tVisits.map(v => `
+                                <div class="border border-slate-100 bg-slate-50 p-3 rounded-xl text-sm">
+                                    <div class="flex justify-between font-bold text-slate-700 mb-1">
+                                        <span>${v.period} (${v.date})</span>
+                                        <span class="text-emerald-700">${Math.round(calculateVisitAvg(v))}%</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600">${v.notes || 'لا توجد ملاحظات.'}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<p class="text-xs text-slate-400">لا توجد زيارات مسجلة لهذا المعلم.</p>'}
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-slate-800 text-sm mb-2">الملاحظات والإجراءات التصحيحية (${tActions.length})</h5>
+                    ${tActions.length ? `
+                        <div class="space-y-2">
+                            ${tActions.map(a => `
+                                <div class="border border-slate-100 p-3 rounded-xl text-sm flex justify-between items-center gap-2">
+                                    <div>
+                                        <span class="text-xs px-2 py-0.5 rounded-full ${a.status === 'مكتمل' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} ml-2">${a.status}</span>
+                                        <span class="text-slate-700">${a.desc}</span>
+                                    </div>
+                                    <span class="text-xs text-slate-400 shrink-0">${a.date}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<p class="text-xs text-slate-400">لا توجد ملاحظات مسجلة.</p>'}
+                </div>
+            `;
+            document.getElementById('modal-teacher-report').classList.remove('hidden');
+        }
+
+        function renderVisits() {
+            const container = document.getElementById('visits-list');
+            if (!appData.visits.length) {
+                container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-slate-400">لا توجد زيارات مسجلة بعد.</div>`;
+                return;
+            }
+            const sorted = [...appData.visits].reverse();
+            container.innerHTML = sorted.map(v => {
+                const teacher = appData.teachers.find(t => t.id === v.teacherId);
+                const avg = Math.round(calculateVisitAvg(v));
+                const badgeBg = avg >= 85 ? 'bg-emerald-100 text-emerald-800' : (avg >= 70 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+                
+                const criteriaChips = Object.entries(v.scores).map(([cId, score]) => {
+                    const crit = appData.criteria.find(c => c.id === cId);
+                    if (!crit) return '';
+                    return `<span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded-lg">${crit.name}: <strong class="text-emerald-800">${score}/5</strong></span>`;
+                }).join('');
+
+                return `
+                    <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100 flex flex-col justify-between gap-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-slate-800">${teacher ? teacher.name : 'معلم غير معروف'}</h4>
+                                <p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-calendar ml-1"></i>${v.date} | ${v.period}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-xl text-sm font-bold ${badgeBg}">${avg}%</span>
+                                <button onclick="deleteVisit('${v.id}')" class="text-slate-300 hover:text-rose-500 text-sm p-1" title="حذف الزيارة">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${criteriaChips}
+                        </div>
+                        <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">${v.notes || 'لا توجد ملاحظات مسجلة.'}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteVisit(id) {
+            showConfirmModal(
+                'حذف الزيارة',
+                'هل أنت متأكد من حذف هذه الزيارة الصفية؟',
+                () => {
+                    appData.visits = appData.visits.filter(v => v.id !== id);
+                    saveData();
+                    renderAll();
+                    showToast('تم حذف الزيارة', 'error');
+                }
+            );
+        }
+
+        function filterActions(status) {
+            currentActionFilter = status;
+            document.querySelectorAll('.a-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-100', 'text-emerald-800');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            event.target.classList.add('bg-emerald-100', 'text-emerald-800');
+            event.target.classList.remove('bg-slate-100', 'text-slate-600');
+            renderActions();
+        }
+
+        function renderActions() {
+            const container = document.getElementById('actions-list');
+            const filtered = appData.actions.filter(a => currentActionFilter === 'all' || a.status === currentActionFilter);
+            if (!filtered.length) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-slate-400">لا توجد ملاحظات أو إجراءات مطابقة.</div>`;
+                return;
+            }
+            container.innerHTML = [...filtered].reverse().map(a => {
+                const teacher = appData.teachers.find(t => t.id === a.teacherId);
+                const isDone = a.status === 'مكتمل';
+                return `
+                    <div class="bg-white p-4 rounded-2xl card-shadow border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isDone ? 'opacity-75' : ''}">
+                        <div class="flex items-start gap-3">
+                            <button onclick="toggleActionStatus('${a.id}')" class="mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 hover:border-emerald-500'}">
+                                ${isDone ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                            </button>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-bold text-slate-800 ${isDone ? 'line-through' : ''}">${teacher ? teacher.name : 'معلم'}</span>
+                                    <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${a.date}</span>
+                                    <span class="text-xs px-2 py-0.5 rounded-full ${a.priority === 'عالية' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}">أولوية ${a.priority}</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mt-1">${a.desc}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteAction('${a.id}')" class="text-slate-400 hover:text-rose-600 self-end sm:self-center text-sm px-2">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCriteriaSettings() {
+            const list = document.getElementById('criteria-settings-list');
+            list.innerHTML = appData.criteria.map(c => `
+                <div class="py-3 flex justify-between items-center">
+                    <span class="font-medium text-slate-700"><i class="fa-solid fa-check-double text-emerald-600 ml-2"></i>${c.name}</span>
+                    <button onclick="deleteCriterion('${c.id}')" class="text-xs text-rose-500 hover:text-rose-700 px-3 py-1 rounded-lg hover:bg-rose-50">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        // --- Form Submissions & Actions ---
+        document.getElementById('form-teacher').addEventListener('submit', e => {
+            e.preventDefault();
+            appData.teachers.push({
+                id: 't' + Date.now(),
+                name: document.getElementById('t-name').value.trim(),
+                circle: document.getElementById('t-circle').value.trim(),
+                type: document.getElementById('t-type').value
+            });
+            saveData();
+            closeModal('modal-teacher');
+            renderAll();
+            showToast('تمت إضافة المعلم بنجاح');
+        });
+
+        document.getElementById('form-visit').addEventListener('submit', e => {
+            e.preventDefault();
+            const scores = {};
+            document.querySelectorAll('.v-score-select').forEach(sel => {
+                scores[sel.dataset.criterion] = Number(sel.value);
+            });
+            appData.visits.push({
+                id: 'v' + Date.now(),
+                teacherId: document.getElementById('v-teacher').value,
+                date: document.getElementById('v-date').value,
+                period: document.getElementById('v-period').value,
+                scores,
+                notes: document.getElementById('v-notes').value.trim()
+            });
+            saveData();
+            closeModal('modal-visit');
+            renderAll();
+            showToast('تم حفظ الزيارة الصفية والتقييم بنجاح');
+        });
+
+        document.getElementById('form-action').addEventListener('submit', e => {
+            e.preventDefault();
+            appData.actions.push({
+                id: 'a' + Date.now(),
+                teacherId: document.getElementById('a-teacher').value,
+                desc: document.getElementById('a-desc').value.trim(),
+                priority: document.getElementById('a-priority').value,
+                status: 'قيد التنفيذ',
+                date: new Date().toISOString().split('T')[0]
+            });
+            saveData();
+            closeModal('modal-action');
+            renderAll();
+            showToast('تمت إضافة الملاحظة / الإجراء التصحيحي');
+        });
+
+        function toggleActionStatus(id) {
+            const action = appData.actions.find(a => a.id === id);
+            if (action) {
+                action.status = action.status === 'قيد التنفيذ' ? 'مكتمل' : 'قيد التنفيذ';
+                saveData();
+                renderAll();
+                showToast('تم تحديث حالة الإجراء');
+            }
+        }
+
+        function deleteAction(id) {
+            appData.actions = appData.actions.filter(a => a.id !== id);
+            saveData();
+            renderAll();
+            showToast('تم حذف الملاحظة', 'error');
+        }
+
+        document.getElementById('add-criterion-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('new-criterion-name').value.trim();
+            if (!name) return;
+            appData.criteria.push({ id: 'c' + Date.now(), name });
+            document.getElementById('new-criterion-name').value = '';
+            saveData();
+            renderAll();
+            showToast('تمت إضافة المعيار الجديد بنجاح');
+        });
+
+        function deleteCriterion(id) {
+            if (appData.criteria.length <= 1) {
+                showToast('يجب الإبقاء على معيار واحد على الأقل', 'error');
+                return;
+            }
+            appData.criteria = appData.criteria.filter(c => c.id !== id);
+            saveData();
+            renderAll();
+            showToast('تم حذف المعيار');
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", `تقرير_حلقات_الملك_فهد_${new Date().toISOString().split('T')[0]}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast('تم تصدير البيانات بنجاح');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.teachers && imported.visits && imported.criteria) {
+                        appData = imported;
+                        saveData();
+                        renderAll();
+                        showToast('تم استيراد البيانات وتحديث الموقع بنجاح');
+                    } else {
+                        showToast('صيغة الملف غير صحيحة', 'error');
+                    }
+                } catch (err) {
+                    showToast('حدث خطأ أثناء قراءة الملف', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // --- Initialize App ---
+        window.onload = function() {
+            renderAll();
+        };
+    </script>
+
+    <!-- Cloud Sync Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        async function initCloudSync() {
+            const statusEl = document.getElementById('sync-status');
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>وضع محلي (تجريبي)</span>`;
+                    }
+                    return;
+                }
+
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'kf-circles-app';
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                // Authenticate first (Rule 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+
+                // Public shared document path (Rule 1)
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'supervision_state', 'main');
+
+                // Define cloud save function
+                window.cloudSaveFn = async (data) => {
+                    if (!auth.currentUser) return;
+                    try {
+                        if (statusEl) statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>جاري الحفظ...</span>`;
+                        await setDoc(docRef, { payload: JSON.stringify(data), updatedAt: new Date().toISOString() });
+                        if (statusEl) statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>متزامن سحابياً</span>`;
+                    } catch (e) {
+                        console.error('Save error:', e);
+                        if (statusEl) statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>خطأ في الحفظ</span>`;
+                    }
+                };
+                cloudSaveFn = window.cloudSaveFn;
+
+                // Listen for real-time updates
+                onSnapshot(docRef, (snap) => {
+                    if (snap.exists() && snap.data().payload) {
+                        try {
+                            const remoteData = JSON.parse(snap.data().payload);
+                            if (remoteData && remoteData.teachers && remoteData.criteria) {
+                                appData = remoteData;
+                                renderAll();
+                            }
+                        } catch (err) {
+                            console.error('Parse error:', err);
+                        }
+                    } else {
+                        // First time initialization
+                        window.cloudSaveFn(appData);
+                    }
+                    if (statusEl) statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>متزامن سحابياً</span>`;
+                }, (error) => {
+                    console.error('Snapshot error:', error);
+                    if (statusEl) statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>غير متصل</span>`;
+                });
+
+            } catch (err) {
+                console.error('Cloud init error:', err);
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>تعذر الاتصال</span>`;
+                }
+            }
+        }
+
+        initCloudSync();
+    </script>
+</body>
+</html>
